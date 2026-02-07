@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 120px;
+  overflow: hidden;
+  background-color: #fff0f5;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 22px;
+  margin: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+}
+
+.yes-button {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+.no-button {
+  background-color: #ccc;
+  position: absolute;
+}
+
+/* 💖 Heart animation */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="main-content">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button class="yes-button">Yes 💘</button>
+  <button class="no-button">No 🙈</button>
+</div>
+
+<script>
+window.onload = function() {
+  const yesButton = document.querySelector('.yes-button');
+  const noButton = document.querySelector('.no-button');
+  
+  let messageIndex = 0;
+  const messages = [
+    "Are you sure? 🥺",
+    "Think again 💕",
+    "Pleaseeee 😭",
+    "Don’t break my heart 💔",
+    "Last chance 😳"
+  ];
+
+  // Move NO button and change text
+  function handleNoClick() {
+    noButton.textContent = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noButton.style.left = `${x}px`;
+    noButton.style.top = `${y}px`;
+
+    const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+    yesButton.style.fontSize = `${currentSize * 1.3}px`;
+  }
+
+  // Create floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  // Keep hearts floating continuously
+  setInterval(createHeart, 300);
+
+  // YES button click effect
+  function handleYesClick() {
+    // extra hearts
+    for(let i=0; i<20; i++) { setTimeout(createHeart, i*100); }
+
+    // replace main content with longer message
+    const main = document.getElementById('main-content');
+    main.innerHTML = `
+      <h1>Yayyy 💖🥰</h1>
+      <h2>You are my Valentine ❤️</h2>
+      <p>Every moment with you is special, and today I just want to tell you how much you mean to me. You make my heart smile every single day, and I can't imagine life without you. Forever & always, my love 😘</p>
+    `;
+  }
+
+  yesButton.onclick = handleYesClick;
+  noButton.onclick = handleNoClick;
+}
+</script>
+
+</body>
+</html>
